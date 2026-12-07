@@ -81,7 +81,7 @@ pip install -r requirements.txt
 
 ### 4. Download the dataset
 
-Download the Bank Marketing dataset from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/222/bank+marketing). Place `bank-additional-full.csv` in the repository root. The notebook loads it with a semicolon separator:
+Download the Portuguese Bank Marketing dataset from the [project dataset ZIP](https://d3ilbtxij3aepc.cloudfront.net/projects/CDS-Capstone-Projects/PRCP-1000-ProtugeseBank.zip). Extract the archive and place `bank-additional-full.csv` in the repository root. The notebook loads it with a semicolon separator:
 
 ```python
 pd.read_csv("bank-additional-full.csv", sep=";")
