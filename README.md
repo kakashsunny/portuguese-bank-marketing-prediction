@@ -95,18 +95,22 @@ Open `PRCP_1000_Portuguese_Bank_Marketing_KAKASH.ipynb` and run the cells in ord
 
 ## Results
 
-The notebook file currently has no saved execution outputs, so this README does not claim model scores or name a best-performing classifier. Run the notebook to generate and verify the metrics before publishing numerical results.
+The following metrics were reproduced by running the notebook's preprocessing and evaluation code on `bank-additional-full.csv`, using the fixed 80/20 stratified split (`random_state=42`). Precision, recall, and F1-score refer to the positive `yes` class.
 
 | Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
-| Logistic Regression | — | — | — | — | — |
-| Decision Tree | — | — | — | — | — |
-| Random Forest | — | — | — | — | — |
-| Gradient Boosting | — | — | — | — | — |
-| XGBoost | — | — | — | — | — |
-| SVM (RBF) | — | — | — | — | — |
+| Logistic Regression | 0.8250 | 0.3509 | 0.6519 | 0.4563 | 0.7990 |
+| Decision Tree | 0.8803 | 0.4720 | 0.5259 | 0.4975 | 0.7807 |
+| Random Forest | 0.8799 | 0.4742 | 0.6034 | **0.5311** | 0.8086 |
+| Gradient Boosting | 0.9002 | 0.5808 | 0.4106 | 0.4811 | 0.8032 |
+| XGBoost | 0.8978 | 0.5625 | 0.4170 | 0.4790 | 0.8044 |
+| SVM (RBF) | Not completed | — | — | — | — |
 
-For an imbalanced target, do not rely on accuracy alone. Inspect precision and recall for the positive (`yes`) class and consider the business cost of missed subscribers versus unnecessary calls.
+**Best completed model by F1-score: Random Forest (0.5311).** Gradient Boosting has the highest accuracy (0.9002), but its recall for subscribers is lower (0.4106). This illustrates why accuracy alone is not a sufficient selection metric for this imbalanced dataset.
+
+**SVM note:** The notebook's RBF SVM configuration did not finish within a five-minute execution window on the resampled training set (58,476 rows), both with and without probability estimation. Its metrics are intentionally left blank rather than estimated or fabricated.
+
+These results reproduce the notebook's current implementation; see the methodology notes above before treating them as a final, unbiased estimate.
 
 ## Possible business insights to validate
 
