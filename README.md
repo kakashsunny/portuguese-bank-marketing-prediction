@@ -129,7 +129,7 @@ Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · imbalanced
 
 Moro, S., Cortez, P., & Rita, P. (2014). *A data-driven approach to predict the success of bank telemarketing*. Decision Support Systems, 62, 22-31.
 
-Dataset: [UCI Machine Learning Repository: Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing)
+Dataset: [Download Portuguese Bank Marketing dataset (ZIP)](https://d3ilbtxij3aepc.cloudfront.net/projects/CDS-Capstone-Projects/PRCP-1000-ProtugeseBank.zip)
 
 ## Project status
 
