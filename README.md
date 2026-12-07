@@ -1,4 +1,4 @@
-# Portuguese Bank Marketing — Term Deposit Prediction
+# Portuguese Bank Marketing: Term Deposit Prediction
 
 An end-to-end machine learning study of Portuguese bank marketing campaign data to predict whether a customer subscribes to a term deposit.
 
@@ -12,7 +12,7 @@ Can historical campaign and customer information help identify customers more li
 |---|---|
 | Domain | Banking and direct marketing |
 | Task | Binary classification |
-| Target | `y` — `yes` or `no` |
+| Target | `y`: `yes` or `no` |
 | Dataset | UCI Bank Marketing (`bank-additional-full.csv`) |
 | Main artifact | Jupyter Notebook |
 | Language | Python |
@@ -104,11 +104,11 @@ The following metrics were reproduced by running the notebook's preprocessing an
 | Random Forest | 0.8799 | 0.4742 | 0.6034 | **0.5311** | 0.8086 |
 | Gradient Boosting | 0.9002 | 0.5808 | 0.4106 | 0.4811 | 0.8032 |
 | XGBoost | 0.8978 | 0.5625 | 0.4170 | 0.4790 | 0.8044 |
-| SVM (RBF) | Not completed | — | — | — | — |
+| SVM (RBF) | Not completed |: |: |: |: |
 
 **Best completed model by F1-score: Random Forest (0.5311).** Gradient Boosting has the highest accuracy (0.9002), but its recall for subscribers is lower (0.4106). This illustrates why accuracy alone is not a sufficient selection metric for this imbalanced dataset.
 
-**SVM note:** The notebook's RBF SVM configuration did not finish within a five-minute execution window on the resampled training set (58,476 rows), both with and without probability estimation. Its metrics are intentionally left blank rather than estimated or fabricated.
+**SVM note:** The exact kernel SVC was replaced with an efficient approximate RBF SVM using a Nystroem RBF feature map (150 components) followed by LinearSVC. It was trained on the original training partition with balanced class weights, rather than on the SMOTE-resampled data. ROC-AUC is calculated from the decision scores, so probability calibration is not required.
 
 These results reproduce the notebook's current implementation; see the methodology notes above before treating them as a final, unbiased estimate.
 
@@ -127,9 +127,9 @@ Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · imbalanced
 
 ## Dataset and reference
 
-Moro, S., Cortez, P., & Rita, P. (2014). *A data-driven approach to predict the success of bank telemarketing*. Decision Support Systems, 62, 22–31.
+Moro, S., Cortez, P., & Rita, P. (2014). *A data-driven approach to predict the success of bank telemarketing*. Decision Support Systems, 62, 22-31.
 
-Dataset: [UCI Machine Learning Repository — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing)
+Dataset: [UCI Machine Learning Repository: Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing)
 
 ## Project status
 
@@ -137,7 +137,7 @@ Educational machine-learning project. The notebook is the primary implementation
 
 ## Author
 
-**K. Akash** — B.Tech, Computer Science and Engineering
+**K. Akash**: B.Tech, Computer Science and Engineering
 
 - GitHub: [@kakashsunny](https://github.com/kakashsunny)
 
