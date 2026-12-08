@@ -1,146 +1,68 @@
-# Portuguese Bank Marketing: Term Deposit Prediction
+# 🏦 Who Will Say Yes? Bank Term Deposit Prediction
 
-An end-to-end machine learning study of Portuguese bank marketing campaign data to predict whether a customer subscribes to a term deposit.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+![scikit_learn](https://img.shields.io/badge/scikit_learn-F7931E?logo=scikitlearn&logoColor=white)
 
-## Problem statement
+Predicting which bank customers are likely to subscribe to a term deposit, **before the call is made**.
 
-Can historical campaign and customer information help identify customers more likely to subscribe to a term deposit? This project explores the question as a binary classification task using the UCI Bank Marketing dataset.
+Built on 41,188 records from a Portuguese bank's phone marketing campaigns.
 
-## Project overview
+## ✨ Highlights
 
-| Item | Details |
-|---|---|
-| Domain | Banking and direct marketing |
-| Task | Binary classification |
-| Target | `y`: `yes` or `no` |
-| Dataset | UCI Bank Marketing (`bank-additional-full.csv`) |
-| Main artifact | Jupyter Notebook |
-| Language | Python |
+* 🎯 **Random Forest finds 60% of subscribers** on unseen test data
+* 📈 **47% of the customers it flags subscribe**, against an average of about 11%
+* 🔒 **No `duration` leakage:** call length is removed because it is unknown before a call
+* ⚖️ **Imbalance handled** with SMOTE on training data only
+* 🔁 **Six models compared** using 5 fold cross validation
 
-## Workflow
+## 📊 Results
 
-1. Exploratory data analysis: inspect data types, descriptive statistics, hidden missing values (`unknown`), duplicates, target imbalance, and feature relationships.
-2. Data preparation: handle categorical unknowns, encode variables, engineer a `never_contacted` indicator from the special `pdays` value, and prepare numerical features.
-3. Imbalance handling: use SMOTE on the training partition.
-4. Model training and comparison: Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, XGBoost, and RBF Support Vector Machine.
-5. Evaluation: accuracy, precision, recall, F1-score, ROC-AUC, confusion matrix, classification report, and ROC curves.
+| Model | Accuracy | Precision | Recall | F1 | ROC AUC | CV F1 |
+|:-|-:|-:|-:|-:|-:|-:|
+| **Random Forest** 🏆 | 0.8799 | 0.4742 | 0.6034 | **0.5311** | **0.8087** | **0.4944** |
+| Decision Tree | 0.8803 | 0.4720 | 0.5259 | 0.4975 | 0.7807 | 0.4654 |
+| Logistic Regression | 0.8250 | 0.3509 | 0.6519 | 0.4563 | 0.7989 | 0.4399 |
+| XGBoost | 0.8979 | 0.5648 | 0.4084 | 0.4740 | 0.8018 | 0.4347 |
+| SVM (RBF) | 0.8667 | 0.4280 | 0.5442 | 0.4791 | 0.7736 | 0.4323 |
+| Gradient Boosting | 0.9003 | 0.5812 | 0.4127 | 0.4827 | 0.8040 | 0.4308 |
 
-## Important methodology notes
+The model is selected by cross validated F1. Accuracy alone is misleading here: always predicting "no" scores about 0.887 and finds no subscribers.
 
-- `duration` is excluded because it is only known after a call ends. Including it would leak post-outcome information into a pre-call prediction task.
-- The train/test split happens before learned preprocessing. Median imputation and scaling for numeric columns, most-frequent imputation and one-hot encoding for categorical columns are fitted inside a `ColumnTransformer`.
-- The dataset's `unknown` categorical values are treated as missing and imputed within the training pipeline.
-- `pdays = 999` is represented by a `never_contacted` indicator; the sentinel is treated as missing rather than as a real number.
-- SMOTE is inside an imbalanced-learn pipeline for the five non-SVM models. It is applied only to each model's training data, never to the held-out test set.
-- The RBF SVM uses class weighting and a stratified 12,000-row subset of the training partition. Exact RBF SVC has high computational cost on the full dataset. Its ROC-AUC is calculated from decision scores, without probability calibration.
-- The reported test metrics are a single stratified hold-out comparison. They are exploratory, not a cross-validated or production-ready estimate. Model selection on the test set can be optimistic; use validation or nested cross-validation for a final comparison.
+## 🛠️ Workflow
 
-## Repository contents
+1. **Explore:** distributions, `unknown` values, duplicates, class imbalance and correlations
+2. **Prepare:** drop `duration`, fill `unknown` with the mode, add a `never_contacted` flag, one hot encode
+3. **Split:** stratified 80/20, then scale and apply SMOTE using training data
+4. **Compare:** Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, XGBoost and SVM
+5. **Recommend:** choose a model and suggest actions for the marketing team
 
-```text
-.
-├── PRCP_1000_Portuguese_Bank_Marketing_KAKASH.ipynb
-├── requirements.txt
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
-## Setup
-
-### 1. Clone
+## 🚀 Quick Start
 
 ```bash
 git clone https://github.com/kakashsunny/portuguese-bank-marketing-prediction.git
 cd portuguese-bank-marketing-prediction
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Windows PowerShell:
-
-```powershell
-.venv\\Scripts\\Activate.ps1
-```
-
-macOS / Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
-### 4. Download the dataset
-
-Download the Portuguese Bank Marketing dataset from the [project dataset ZIP](https://d3ilbtxij3aepc.cloudfront.net/projects/CDS-Capstone-Projects/PRCP-1000-ProtugeseBank.zip). Extract the archive and place `bank-additional-full.csv` in the repository root. The notebook loads it with a semicolon separator:
-
-```python
-pd.read_csv("bank-additional-full.csv", sep=";")
-```
-
-### 5. Run the notebook
-
-```bash
 jupyter notebook
 ```
 
-Open `PRCP_1000_Portuguese_Bank_Marketing_KAKASH.ipynb` and run the cells in order.
+Download the [dataset ZIP](https://d3ilbtxij3aepc.cloudfront.net/projects/CDS-Capstone-Projects/PRCP-1000-ProtugeseBank.zip), place `bank-additional-full.csv` in the project folder, then open `PRCP_1000_Portuguese_Bank_Marketing_KAKASH.ipynb` and run all cells.
 
-## Results
+## ⚠️ Limitations
 
-Metrics below were generated by executing the updated notebook on `bank-additional-full.csv`. The split is stratified, with 80% training data and 20% held-out test data (`random_state=42`). Precision, recall, and F1-score refer to the positive `yes` class. Values are rounded to four decimal places.
+* Precision and recall are moderate, so scores should support decisions, not make them
+* The split is random, while the campaigns ran over time
+* `unknown` values are filled before the train/test split
+* SMOTE creates fractional values in one hot columns
+* Hyperparameters were set manually
 
-| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
-|---|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.8284 | 0.3560 | 0.6476 | 0.4595 | 0.7998 |
-| Decision Tree | 0.8836 | 0.4835 | 0.4881 | 0.4858 | 0.7733 |
-| Random Forest | 0.8773 | 0.4654 | 0.6024 | **0.5251** | **0.8066** |
-| Gradient Boosting | 0.8634 | 0.4232 | 0.5851 | 0.4912 | 0.7969 |
-| XGBoost | **0.8855** | **0.4926** | 0.5366 | 0.5137 | 0.8008 |
-| SVM (RBF) | 0.8486 | 0.3927 | 0.6293 | 0.4836 | 0.7855 |
+## 📚 Reference
 
-**Best model by test F1-score: Random Forest (0.5251).** It also has the highest ROC-AUC (0.8066). XGBoost has the highest accuracy (0.8855) and precision (0.4926), while Random Forest identifies a larger share of actual subscribers (recall 0.6024).
+Moro, S., Cortez, P., & Rita, P. (2014). *A data-driven approach to predict the success of bank telemarketing.* Decision Support Systems, 62, 22-31.
 
-The five SMOTE-based models and the SVM are not trained identically: the SVM uses class weighting and a stratified 12,000-row training subset, while the other five use SMOTE on the full training partition. Interpret this comparison as exploratory rather than a perfectly controlled model bake-off.
+## 👤 Author
 
-## Possible business insights to validate
+**K. Akash**, B.Tech in Computer Science and Engineering
+[GitHub](https://github.com/kakashsunny)
 
-- Compare subscription rates by previous campaign outcome and contact channel.
-- Investigate seasonal differences before choosing campaign periods.
-- Measure the effect of repeated contacts and possible diminishing returns.
-- Treat model scores as lead-prioritization support, not as an automatic decision about customers.
-
-These are hypotheses to validate with controlled campaign experiments, not causal conclusions from observational data.
-
-## Tech stack
-
-Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · imbalanced-learn · XGBoost · Jupyter Notebook
-
-## Dataset and reference
-
-Moro, S., Cortez, P., & Rita, P. (2014). *A data-driven approach to predict the success of bank telemarketing*. Decision Support Systems, 62, 22-31.
-
-Dataset: [Download Portuguese Bank Marketing dataset (ZIP)](https://d3ilbtxij3aepc.cloudfront.net/projects/CDS-Capstone-Projects/PRCP-1000-ProtugeseBank.zip)
-
-## Project status
-
-Educational machine-learning project. The notebook is the primary implementation artifact. Methodology improvements described above should be addressed before interpreting results as production-ready.
-
-## Author
-
-**K. Akash**: B.Tech, Computer Science and Engineering
-
-- GitHub: [@kakashsunny](https://github.com/kakashsunny)
-
----
-
-If this project helps you understand a classification workflow, consider starring the repository or opening an issue with suggestions.
+⭐ **Found this useful? Give it a star.** Suggestions are welcome through issues.
